@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="台股量化">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>台股量化選股中心</title>
+</head>
+<body>
+<header class="topbar">
+  <div><div class="eyebrow">TAIWAN EQUITY QUANT</div><h1>台股量化選股中心</h1></div>
+  <div id="connection" class="pill offline">尚未連線</div>
+</header>
+<main>
+  <section class="market panel">
+    <div class="section-head"><h2>市場環境</h2><button id="refresh" class="primary small">更新資料</button></div>
+    <div class="market-grid">
+      <div><span>資料狀態</span><strong id="marketStatus">等待 API</strong></div>
+      <div><span>資料日期</span><strong id="asOf">—</strong></div>
+      <div><span>可分析股票</span><strong id="universeCount">—</strong></div>
+      <div><span>市場風險</span><strong id="regime">尚未計算</strong></div>
+    </div>
+    <p id="marketNote" class="muted">尚未取得行情。請先部署後端並設定 FinMind Token。</p>
+  </section>
+
+  <nav class="tabs" aria-label="策略選單">
+    <button class="tab active" data-strategy="short">短線</button>
+    <button class="tab" data-strategy="medium">中線</button>
+    <button class="tab" data-strategy="long">長線</button>
+    <button class="tab" data-strategy="watch">自選股</button>
+  </nav>
+
+  <section class="panel">
+    <div class="section-head"><div><h2 id="listTitle">短線候選</h2><p class="muted" id="listSubtitle">3–10 個交易日｜B25 M25 D10 E20 S10 R10</p></div><span id="count" class="count">0 檔</span></div>
+    <div id="stockList" class="stock-list">
+      <div class="empty">尚無資料。按「更新資料」連接後端。</div>
+    </div>
+  </section>
+
+  <section id="detail" class="panel hidden">
+    <div class="section-head"><h2 id="detailTitle">個股分析</h2><button id="closeDetail" class="ghost">關閉</button></div>
+    <div id="detailBody"></div>
+  </section>
+
+
+  <section class="panel">
+    <div class="section-head"><h2>連線設定</h2><button id="saveApi" class="ghost">儲存網址</button></div>
+    <label class="muted" for="apiUrl">後端 API 網址（部署完成後由主機商提供）</label>
+    <input id="apiUrl" type="url" inputmode="url" placeholder="https://your-api.example.com" autocomplete="url">
+    <p class="muted tiny">FinMind Token 不要填在這裡；Token 必須保存在後端環境變數。</p>
+  </section>
+
+  <section class="panel">
+    <h2>系統狀態與資料完整度</h2>
+    <div class="status-row"><span>FinMind API</span><strong id="apiStatus">未檢查</strong></div>
+    <div class="status-row"><span>六因子模型</span><strong>V2.1 架構／分階段實作</strong></div>
+    <div class="status-row"><span>正式買進訊號</span><strong class="warn">未完成驗證前停用</strong></div>
+    <p class="muted tiny">本版本是可部署的手機 PWA 起始版。未取得資料的因子會標示缺漏，不會以 0 分或虛構數據補值；尚未通過回測的結果不構成正式投資訊號。</p>
+  </section>
+</main>
+<footer>量化研究工具｜非投資建議｜資料以交易所及資料供應商公告為準</footer>
+<script src="./app.js"></script>
+</body>
+</html>
